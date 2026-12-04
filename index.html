@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منشأیاب هوشمند | تشخیص محتوای ساخته‌شده با هوش مصنوعی</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{--ink:#0B1F3A;--paper:#F4F7FB;--card:#fff;--line:#E1E8F2;--txt:#1F2937;--mut:#52627A;--blue:#0A90E2;--green:#36B37E;--org:#FF5630;--amb:#F5A623;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#0A1627;--card:#12233B;--line:#223652;--txt:#E6EDF7;--mut:#9DB0C9;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Vazir,Tahoma,sans-serif;background:var(--paper);color:var(--txt);line-height:1.9}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+/* hero */
+.hero{background:var(--ink);color:#fff;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;padding-bottom:80px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center;text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--green) 0 62%,var(--org) 0);display:inline-block}
+nav .links{display:flex;gap:22px;align-items:center;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+.btn{border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;border:1.5px solid currentColor}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding-top:36px}
+h1{font-size:clamp(36px,5.2vw,64px);line-height:1.35;font-weight:800;margin-bottom:20px}
+.lead{font-size:19px;color:#C9D4E3;max-width:30em;margin-bottom:26px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;background:rgba(255,255,255,.1)}
+.chip.g{background:var(--green)}.chip.o{background:var(--org)}
+/* tool */
+.tool{background:var(--card);color:var(--txt);border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.tabs{display:flex;gap:6px;background:var(--paper);padding:5px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-weight:700;padding:9px;border-radius:9px;cursor:pointer;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--txt);box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.drop{position:relative;overflow:hidden;border:2px dashed var(--blue);border-radius:16px;min-height:200px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;transition:background .2s}
+.drop.over{background:rgba(10,144,226,.12)}
+.drop b{font-size:20px;display:block}.drop small{color:var(--mut)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.scan{position:absolute;inset-inline:0;height:70px;top:-70px;background:linear-gradient(transparent,rgba(10,144,226,.35),transparent);display:none}
+.busy .scan{display:block;animation:scan 1.6s linear infinite}
+@keyframes scan{to{top:100%}}
+textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:16px;padding:14px;font:inherit;background:var(--paper);color:var(--txt);resize:vertical}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.mode{font-size:13px;color:var(--mut)}
+.bar{height:10px;background:var(--paper);border-radius:9px;overflow:hidden;margin-top:14px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.err{margin-top:12px;color:var(--org);font-weight:600;display:none}
+/* result */
+#result{display:none;padding:50px 0 10px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:grid;grid-template-columns:260px 1fr;gap:34px}
+.gauge{position:relative;width:240px;height:240px}
+.gauge svg{transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:26}
+#arcAI{transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
+.gauge .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge .c b{font-size:48px;line-height:1.1}.gauge .c span{font-size:14px;color:var(--mut)}
+.legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:14px;font-weight:600}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px}
+.verdict{display:inline-block;padding:6px 18px;border-radius:99px;color:#fff;font-weight:800;font-size:18px;margin-bottom:14px}
+h3{font-size:18px;margin:18px 0 8px}
+.tool-row{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.tool-row div{height:10px;background:var(--paper);border-radius:9px;overflow:hidden}
+.tool-row div i{display:block;height:100%;background:var(--org);border-radius:9px}
+.sent{background:var(--paper);border-radius:14px;padding:16px;font-size:16px;max-height:260px;overflow:auto}
+.sent mark{background:none;color:inherit;border-radius:5px;padding:1px 3px}
+.sent .h{background:rgba(255,86,48,.28)}.sent .m{background:rgba(245,166,35,.28)}
+.meta{font-size:13px;color:var(--mut);word-break:break-all;margin-top:14px}
+.warn{margin-top:14px;padding:12px 16px;border-radius:12px;background:rgba(245,166,35,.15);font-size:14px}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.acts .btn.alt{color:var(--txt)}
+/* sections */
+section.s{padding:72px 0}
+section h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:28px;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:12px}
+.step b{display:block;font-size:18px}.step p{color:var(--mut);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.col{border-radius:18px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.col h3{margin-top:0;display:flex;align-items:center;gap:8px}
+.col h3 i{width:14px;height:14px;border-radius:50%}
+.col ul{padding-inline-start:20px;color:var(--mut)}
+.trust{background:var(--ink);color:#fff}
+.trust ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 34px}
+.trust li{padding-inline-start:30px;position:relative}
+.trust li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--green);font-weight:800}
+.note{margin-top:28px;padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.08);color:#C9D4E3}
+footer{padding:34px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:860px){.grid,.res,.steps,.cols,.trust ul{grid-template-columns:1fr}.gauge{margin:auto}nav .links a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.hero,section.s,footer,.acts{display:none}#result{display:block!important}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#"><i></i>منشأیاب هوشمند</a>
+   <div class="links"><a href="#how">نحوه کار</a><a href="#formats">فرمت‌ها</a><a href="#trust">اعتماد</a><a class="btn" id="botLink" href="#">ربات تلگرام</a></div>
+  </nav>
+  <div class="grid">
+   <div>
+    <p id="hello" style="color:#C9D4E3;font-weight:700;margin-bottom:6px"></p><h1>این محتوا را انسان نوشته یا هوش مصنوعی؟</h1>
+    <p class="lead">فایل یا متن را بدهید. سهم تقریبی انسان و هوش مصنوعی، ابزار احتمالی و جمله‌های مشکوک را می‌بینید.</p>
+    <div class="chips"><span class="chip g">سهم انسان</span><span class="chip o">سهم هوش مصنوعی</span><span class="chip">ابزار احتمالی</span><span class="chip">فارسی و انگلیسی</span></div>
+   </div>
+   <div class="tool" id="tool">
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="file">آپلود فایل</button><button role="tab" aria-selected="false" data-t="text">چسباندن متن</button></div>
+    <div id="pFile"><div class="drop" id="drop"><div class="scan"></div><div><b id="dropT">فایل خود را اینجا رها کنید</b><small id="dropS">یا برای انتخاب کلیک کنید: TXT، DOCX، PDF، JPG، PNG، MP4، MP3، ZIP</small></div><input type="file" id="file" aria-label="انتخاب فایل"></div></div>
+    <div id="pText" hidden><textarea id="txt" placeholder="متن مورد نظر را اینجا بچسبانید"></textarea></div>
+    <div class="bar" id="bar"><i></i></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row"><span class="mode" id="mode"></span><button class="btn" id="go">تحلیل محتوا</button></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<div class="wrap" id="result" aria-live="polite">
+ <div class="res">
+  <div><div class="gauge"><svg width="240" height="240" viewBox="0 0 240 240"><circle cx="120" cy="120" r="100" stroke="var(--green)"/><circle id="arcAI" cx="120" cy="120" r="100" stroke="var(--org)" stroke-dasharray="0 628"/></svg><div class="c"><b id="pct">0٪</b><span>سهم هوش مصنوعی</span></div></div>
+   <div class="legend"><span><i style="background:var(--green)"></i>انسان <span id="hp"></span></span><span><i style="background:var(--org)"></i>هوش مصنوعی</span></div></div>
+  <div>
+   <span class="verdict" id="verdict"></span>
+   <div id="toolsBox"><h3>ابزار احتمالی</h3><div id="tools"></div></div>
+   <div id="sentBox"><h3>جمله‌ها</h3><div class="sent" id="sent"></div></div>
+   <div class="warn" id="warn"></div>
+   <div class="meta" id="meta"></div>
+   <div class="acts"><button class="btn" id="pdf">دریافت گزارش PDF</button><button class="btn alt" id="again">تحلیل فایل جدید</button></div>
+  </div>
+ </div>
+</div>
+
+<section class="s" id="how"><div class="wrap"><h2>چطور کار می‌کند</h2>
+ <div class="steps"><div class="step"><b>آپلود</b><p>فایل را بکشید و رها کنید یا متن را بچسبانید.</p></div><div class="step"><b>تحلیل</b><p>در ۱۰ تا ۳۰ ثانیه، با نوار پیشرفت.</p></div><div class="step"><b>گزارش</b><p>نمودار سهم انسان و هوش مصنوعی، ابزار احتمالی و جمله‌های مشکوک.</p></div><div class="step"><b>PDF</b><p>گزارش با شماره پیگیری و اثر انگشت دیجیتال فایل.</p></div></div></div></section>
+
+<section class="s" id="formats" style="padding-top:0"><div class="wrap"><h2>فرمت‌های پشتیبانی‌شده</h2>
+ <div class="cols">
+  <div class="col"><h3><i style="background:var(--green)"></i>رایگان</h3><ul><li>TXT، DOCX و PDF متنی</li><li>عکس JPG و PNG</li><li>۵ تحلیل در ماه</li></ul></div>
+  <div class="col"><h3><i style="background:var(--blue)"></i>اشتراکی</h3><ul><li>ZIP: تحلیل تک‌تک فایل‌ها</li><li>PDF اسکن‌شده (OCR فارسی)</li><li>ویدیو MP4 و AVI</li><li>صدا: «صدای خود فرد است؟» و «ساخته AI است؟»</li><li>بررسی دستکاری و متادیتا</li></ul></div>
+  <div class="col"><h3><i style="background:#7A8797"></i>فاز بعد</h3><ul><li>موسیقی و آهنگ</li><li>دیپ‌فیک‌های پیشرفته</li><li>فرمت‌های درخواستی مشتری</li></ul></div>
+ </div></div></section>
+
+<section class="s trust" id="trust"><div class="wrap"><h2>چرا می‌شود به نتیجه اعتماد کرد</h2>
+ <ul><li>نتیجه سه‌حالته: احتمالاً AI، احتمالاً انسان، قطعی نیست</li><li>توضیح می‌دهد کدام بخش و چرا مشکوک است</li><li>ثبت کامل: چه کسی، چه فایلی، کِی و با کدام نسخه مدل</li><li>انتشار دقت واقعی و نرخ خطای مدل</li><li>گزارش با شماره پیگیری و Hash فایل</li><li>حذف فایل پس از تحلیل</li></ul>
+ <p class="note">«درصد سهم AI» یک تخمین است، نه مدرک قطعی. در کاربردهای حقوقی، منشأیاب ابزار کمکی کارشناس رسمی است و جایگزین نظر او نمی‌شود.</p></div></section>
+</main>
+<footer>منشأیاب هوشمند | پروژه محیا قدیری، هنرستان نمونه دولتی آسیه</footer>
+
+<script>
+/* ===== تنظیمات اتصال به API =====
+   API_URL: آدرس سرور شما (مثلاً https://api.example.ir). خالی بماند = حالت نمایشی.
+   کلید سرویس‌های خارجی (GPTZero و...) را هرگز اینجا نگذارید؛ آن‌ها باید فقط روی سرور شما باشند. */
+const CONFIG={API_URL:'',ENDPOINT:'/api/analyze',API_KEY:'',BOT_URL:'https://t.me/ManshayabAI_bot'};
+/* پاسخ مورد انتظار از سرور (JSON):
+{ "ai_percent":72, "verdict":"ai|human|uncertain",
+  "tools":[{"name":"ChatGPT","probability":0.85}],
+  "sentences":[{"text":"...","ai_prob":0.9}],
+  "report_id":"MN-1001","report_url":"","model_version":"v1","sha256":"...","warnings":["..."] } */
+const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let tab='file',file=null;
+/* اتصال به Telegram Mini App */
+const tg=window.Telegram&&Telegram.WebApp,inTg=!!(tg&&tg.initData);
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#0B1F3A');tg.setBackgroundColor('#0B1F3A')}catch(e){}
+ const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.first_name)$('hello').textContent='سلام '+u.first_name+' 👋'}
+const hap=t=>{try{tg&&tg.HapticFeedback.notificationOccurred(t)}catch(e){}};
+$('botLink').href=CONFIG.BOT_URL;
+$('mode').textContent=CONFIG.API_URL?'متصل به سرور':'حالت نمایشی: هنوز به API وصل نیست';
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('pFile').hidden=tab!=='file';$('pText').hidden=tab!=='text'});
+const drop=$('drop');
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+$('file').onchange=e=>setFile(e.target.files[0]);
+function setFile(f){if(!f)return;file=f;$('dropT').textContent=f.name;$('dropS').textContent=fa((f.size/1048576).toFixed(2))+' مگابایت'}
+function fail(m){hap('error');const e=$('err');e.textContent=m;e.style.display='block';busy(false)}
+function busy(on){$('go').disabled=on;drop.classList.toggle('busy',on);$('bar').style.display=on?'block':'none';if(on){$('err').style.display='none';prog(0)}}
+function prog(p){$('bar').firstChild.style.width=p+'%'}
+async function sha(buf){try{const h=await crypto.subtle.digest('SHA-256',buf);return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+$('go').onclick=async()=>{
+ const text=$('txt').value.trim();
+ if(tab==='file'&&!file)return fail('ابتدا یک فایل انتخاب کنید.');
+ if(tab==='text'&&text.length<50)return fail('متن خیلی کوتاه است. دست‌کم ۵۰ نویسه وارد کنید.');
+ busy(true);
+ try{const r=CONFIG.API_URL?await callApi(text):await demo(text);show(r,text)}catch(e){fail(e.message||'تحلیل ناموفق بود. دوباره تلاش کنید.')}
+ busy(false)};
+function callApi(text){return new Promise((ok,no)=>{
+ const x=new XMLHttpRequest(),fd=new FormData();
+ if(tab==='file')fd.append('file',file);else fd.append('text',text);
+ x.open('POST',CONFIG.API_URL.replace(/\/$/,'')+CONFIG.ENDPOINT);
+ if(CONFIG.API_KEY)x.setRequestHeader('X-API-Key',CONFIG.API_KEY);
+ if(inTg)x.setRequestHeader('X-Telegram-Init-Data',tg.initData);
+ x.timeout=120000;
+ x.upload.onprogress=e=>{if(e.lengthComputable)prog(e.loaded/e.total*60)};
+ let t=setInterval(()=>{const w=parseFloat($('bar').firstChild.style.width)||0;if(w<92)prog(w+1.2)},400);
+ x.onload=()=>{clearInterval(t);prog(100);if(x.status>=200&&x.status<300){try{ok(JSON.parse(x.responseText))}catch(e){no(Error('پاسخ سرور JSON معتبر نیست.'))}}else no(Error('سرور خطا داد ('+fa(x.status)+'). فرمت یا حجم فایل را بررسی کنید.'))};
+ x.onerror=()=>{clearInterval(t);no(Error('اتصال به سرور برقرار نشد. آدرس API و تنظیم CORS را بررسی کنید.'))};
+ x.ontimeout=()=>{clearInterval(t);no(Error('تحلیل بیش از حد طول کشید. فایل کوچک‌تری امتحان کنید.'))};
+ x.send(fd)})}
+async function demo(text){
+ const buf=tab==='file'?await file.arrayBuffer():new TextEncoder().encode(text),h=await sha(buf),n=[...h].slice(0,8).map(c=>parseInt(c,16)||1);
+ for(let i=1;i<=20;i++){prog(i*5);await new Promise(r=>setTimeout(r,170))}
+ const ai=12+((n[0]*16+n[1])*7%76),ext=tab==='file'?(file.name.split('.').pop()||'').toLowerCase():'txt';
+ const sets={img:['Midjourney','DALL·E','Stable Diffusion'],aud:['ElevenLabs','Suno','XTTS'],vid:['Sora','Veo','Runway'],txt:['ChatGPT','Gemini','DeepSeek']};
+ const k=['png','jpg','jpeg','webp'].includes(ext)?'img':['mp3','wav','m4a'].includes(ext)?'aud':['mp4','avi','mov'].includes(ext)?'vid':'txt';
+ const tools=sets[k].map((nm,i)=>({name:nm,probability:Math.max(.05,(ai/100)*(.9-i*.28))}));
+ let src=tab==='text'?text:(ext==='txt'?await file.text():'');
+ const sentences=src.split(/(?<=[.!؟?])\s+|\n+/).filter(s=>s.trim().length>8).slice(0,40).map((s,i)=>({text:s,ai_prob:Math.min(.98,Math.max(.03,(n[i%8]/15)*(ai/60)))}));
+ return{ai_percent:ai,tools,sentences,sha256:h,report_id:'DEMO-'+h.slice(0,6).toUpperCase(),model_version:'نمایشی',warnings:['این نتیجه نمایشی و تصادفی است و به مدل واقعی وصل نیست.']}}
+function show(r,text){hap('success');if(inTg)$('pdf').textContent='اشتراک‌گذاری نتیجه';
+ const ai=Math.round(r.ai_percent??0),C=628,v=r.verdict||(ai>=70?'ai':ai<=30?'human':'uncertain');
+ $('result').style.display='block';
+ $('arcAI').setAttribute('stroke-dasharray','0 '+C);requestAnimationFrame(()=>requestAnimationFrame(()=>$('arcAI').setAttribute('stroke-dasharray',(ai/100*C)+' '+C)));
+ $('pct').textContent=fa(ai)+'٪';$('hp').textContent=fa(100-ai)+'٪';
+ const V={ai:['احتمالاً ساخته هوش مصنوعی','var(--org)'],human:['احتمالاً نوشته انسان','var(--green)'],uncertain:['نتیجه قطعی نیست','#7A8797']}[v];
+ const ve=$('verdict');ve.textContent=V[0];ve.style.background=V[1];
+ const tl=$('tools');tl.textContent='';(r.tools||[]).forEach(t=>{const p=Math.round(t.probability*100),d=document.createElement('div');d.className='tool-row';d.innerHTML='<span></span><div><i></i></div><b></b>';d.children[0].textContent=t.name;d.querySelector('i').style.width=p+'%';d.children[2].textContent=fa(p)+'٪';tl.appendChild(d)});
+ $('toolsBox').hidden=!(r.tools&&r.tools.length);
+ const se=$('sent');se.textContent='';(r.sentences||[]).forEach(s=>{const m=document.createElement('mark');m.textContent=s.text+' ';if(s.ai_prob>=.7)m.className='h';else if(s.ai_prob>=.4)m.className='m';se.appendChild(m)});
+ $('sentBox').hidden=!(r.sentences&&r.sentences.length);
+ const w=$('warn');w.textContent=(r.warnings||[]).join(' ')||'این نتیجه یک تخمین است و به‌تنهایی مدرک قطعی نیست.';
+ $('meta').textContent='شماره پیگیری: '+(r.report_id||'-')+' | نسخه مدل: '+(r.model_version||'-')+' | زمان: '+new Date().toLocaleString('fa-IR')+(r.sha256?' | SHA-256: '+r.sha256:'');
+ window._r=r;$('result').scrollIntoView({behavior:'smooth'})}
+$('pdf').onclick=()=>{const r=window._r||{},u=r.report_url;
+ if(u)return tg&&tg.openLink?tg.openLink(u):window.open(u,'_blank');
+ if(inTg){const t='نتیجه منشأیاب: '+fa(Math.round(r.ai_percent||0))+'٪ احتمال هوش مصنوعی (تخمینی)';tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(CONFIG.BOT_URL)+'&text='+encodeURIComponent(t))}else window.print()};
+$('again').onclick=()=>{$('result').style.display='none';file=null;$('file').value='';$('txt').value='';$('dropT').textContent='فایل خود را اینجا رها کنید';$('dropS').textContent='یا برای انتخاب کلیک کنید: TXT، DOCX، PDF، JPG، PNG، MP4، MP3، ZIP';$('tool').scrollIntoView({behavior:'smooth'})};
+</script>
+</body>
+</html>

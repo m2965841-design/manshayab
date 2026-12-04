@@ -1,0 +1,16 @@
+# تنظیمات Cloudflare Worker ربات منشأیاب
+name = "manshayab-bot"
+main = "worker/src/index.js"
+compatibility_date = "2025-01-01"
+
+# آیدی حساب Cloudflare را به‌جای متن داخل گیومه بگذار (۳۲ حرف و عدد انگلیسی). محرمانه نیست.
+account_id = "PUT_YOUR_ACCOUNT_ID_HERE"
+
+[vars]
+# این‌ها را با مقدار خودت عوض کن (محرمانه نیستند)
+WEBAPP_URL = "https://USERNAME.github.io/manshayab/"
+ALLOWED_ORIGIN = "https://USERNAME.github.io"
+REQUIRE_TELEGRAM = "false"
+
+# BOT_TOKEN و WEBHOOK_SECRET را اینجا ننویس.
+# آن‌ها را فقط در داشبورد Cloudflare بخش Variables and Secrets به‌صورت Secret بگذار.
