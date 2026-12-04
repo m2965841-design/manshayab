@@ -4,7 +4,7 @@ main = "worker/src/index.js"
 compatibility_date = "2025-01-01"
 
 # آیدی حساب Cloudflare را به‌جای متن داخل گیومه بگذار (۳۲ حرف و عدد انگلیسی). محرمانه نیست.
-account_id = "PUT_YOUR_ACCOUNT_ID_HERE"
+account_id = "39347214-cfdd-4f35-9642-08b1ed057c16"
 
 [vars]
 # این‌ها را با مقدار خودت عوض کن (محرمانه نیستند)
